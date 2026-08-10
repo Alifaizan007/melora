@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "sdk_version": "0.23.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "melora-luxe-mcp",
+      "version": "0.1.0",
+      "title": "MELORA LUXE"
+    },
+    "tools": [
+      {
+        "name": "get_studio_info",
+        "title": "Get studio info",
+        "description": "Returns MELORA LUXE studio contact details: artist name, location, phone, email, Instagram, and WhatsApp link.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_services",
+        "title": "List services",
+        "description": "Lists the bridal and occasion makeup services offered by MELORA LUXE, each with a short description.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "build_enquiry_link",
+        "title": "Build WhatsApp enquiry link",
+        "description": "Builds a pre-filled WhatsApp enquiry link to MELORA LUXE with the caller's event details. Returns a URL the user can open to send the enquiry.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": true
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Full name of the person enquiring."
+            },
+            "phone": {
+              "type": "string",
+              "minLength": 5,
+              "description": "Contact phone number."
+            },
+            "date": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Event date (any human-readable format)."
+            },
+            "eventType": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Type of event, e.g. Bridal, Engagement, Reception."
+            },
+            "service": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Preferred service, e.g. Bridal Makeup."
+            },
+            "location": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Event location / city."
+            },
+            "message": {
+              "description": "Optional additional notes.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "phone",
+            "date",
+            "eventType",
+            "service",
+            "location"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
