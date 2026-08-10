@@ -1,15 +1,9 @@
-import hero from "@/assets/melora-hero.mp4.asset.json";
-import transformation from "@/assets/melora-transformation.mp4.asset.json";
-import artistry from "@/assets/melora-artistry.mp4.asset.json";
-import bridal from "@/assets/melora-bridal.mp4.asset.json";
-import booking from "@/assets/melora-booking.mp4.asset.json";
-
 export const videos = {
-  hero: hero.url,
-  transformation: transformation.url,
-  artistry: artistry.url,
-  bridal: bridal.url,
-  booking: booking.url,
+  hero: "/videos/melora-hero.mp4",
+  transformation: "/videos/melora-transformation.mp4",
+  artistry: "/videos/melora-artistry.mp4",
+  bridal: "/videos/melora-bridal.mp4",
+  booking: "/videos/melora-booking.mp4",
 };
 
 export const brand = {
